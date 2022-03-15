@@ -5,7 +5,7 @@ Below is a very, very simple example on how to use this package in a Discord Bot
 ### TypeScript
 ```typescript
 import { Client, Intents, Message } from 'discord.js';
-import youtube from 'scrape-youtube';
+import { youtube } from 'scrape-youtube';
 
 const client = new Client({ intents: Intents.FLAGS.GUILD_MESSAGES });
 const prefix = '~';

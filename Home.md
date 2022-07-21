@@ -18,12 +18,14 @@ npm install scrape-youtube --save
 
 ```javascript
 import { youtube } from 'scrape-youtube';
-// const youtube = require('scrape-youtube');
+// const { youtube } = require('scrape-youtube');
 
 youtube.search('Short Change Hero').then((results) => {
     // Unless you specify a custom type you will only receive 'video' results
     console.log(results.videos);
 });
+// or
+const { videos } = await youtube.search('Short Change Hero');
 ```
 
 ## Custom Types
@@ -55,12 +57,13 @@ You will need to fetch the SP parameter yourself from youtube. Please see [this 
 
 ## Request Options
 
-You can pass `{ requestOptions: { } }` as the second parameter to use a proxy, custom headers, agents ect.  
+You can pass `{ request: { } }` as the second parameter to use a proxy, custom headers, agents ect.  
 See [http.request](https://nodejs.org/api/http.html#http_http_request_options_callback) for more information.
 
 ```ts
 const options = {
-    requestOptions: {
+    type: 'video',
+    request: {
         headers: {
             Cookie: 'PREF=f2=8000000',
             'Accept-Language': 'de'
@@ -80,17 +83,8 @@ You can use [ytdl-core](https://github.com/fent/node-ytdl-core) by [fent](https:
 full descriptions, like/dislike ratio, video ads ect.  
 Please see [this](https://github.com/DrKain/scrape-youtube/wiki/Extra-Info) example in the wiki to see how.
 
-## Debugging
-
-In some cases advanced debugging might be required for fixing issues on GitHub.  
-When enabled **each search** will create 3 files, please compress/zip and include with your issue.  
-**It's not recommended to use this unless requested specifically.**
-
-```javascript
-youtube.debug = true; // Enable regular debugging
-youtube.debugger.enabled = true; // Enable debug dumps
-youtube.debugger.setDirectory('path/to/somewhere'); // Directory to write the dumps
-```
+## Subscriber count
+As mentioned in issue [#57](https://github.com/DrKain/scrape-youtube/issues/57) some channels appear to have the subscriber count hidden. In this case the package will default to 0.
 
 ## Quick Info
 

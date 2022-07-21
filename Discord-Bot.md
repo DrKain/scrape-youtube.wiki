@@ -2,7 +2,9 @@ Below is a very, very simple example on how to use this package in a Discord Bot
 
   
 
-### TypeScript
+<details>
+<summary>TypeScript</summary>
+
 ```typescript
 import { Client, Intents, Message } from 'discord.js';
 import { youtube } from 'scrape-youtube';
@@ -17,22 +19,22 @@ client.on('message', (message: Message) => {
     const cmd = args.shift().replace(prefix, '');
 
     if (cmd === 'youtube') {
-        youtube.search(args.join(' ')).then((results) => {
-            const { videos } = results;
-
-            if (videos.length) message.channel.send('Here you go:\n' + videos[0].link);
-            else message.channel.send('No results for that query');
-        });
+        const { videos } = await youtube.search(args.join(' '));
+        if (videos.length) message.channel.send('Here you go:\n' + videos[0].link);
+        else message.channel.send('No results for that query');
     }
 });
 
 client.login('token');
 ```  
-  
-### JavaScript  
+</details>
+
+<details>
+<summary>JavaScript</summary>
+
 ```js
 const Discord = require('discord.js');
-const youtube = require('scrape-youtube');
+const { youtube } = require('scrape-youtube');
 
 const client = new Discord.Client({ intents: Discord.Intents.FLAGS.GUILD_MESSAGES });
 const prefix = '~';
@@ -44,15 +46,12 @@ client.on('message', (message) => {
     const cmd = args.shift().replace(prefix, '');
 
     if (cmd === 'youtube') {
-        youtube.search(args.join(' ')).then((results) => {
-            const { videos } = results;
-
-            if (videos.length) message.channel.send('Here you go:\n' + videos[0].link);
-            else message.channel.send('No results for that query');
-        });
+        const { videos } = await youtube.search(args.join(' '));
+        if (videos.length) message.channel.send('Here you go:\n' + videos[0].link);
+        else message.channel.send('No results for that query');
     }
 });
 
 client.login('token');
-
 ```
+</details>
